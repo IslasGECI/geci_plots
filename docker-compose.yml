@@ -8,7 +8,7 @@ services:
     volumes:
       - $PWD:/workdir
 
-  opencode:
+  islasgeci_dev:
     build:
       context: .
       dockerfile: Dockerfile.dev
