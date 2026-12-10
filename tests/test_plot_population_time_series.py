@@ -27,12 +27,12 @@ def test_plot_population_time_series():
     assert obtained.get_legend().get_texts()[0].get_text() == "Captures"
     assert "g" == obtained.get_lines()[0].get_color()
 
-    obtained_fill_between = obtained.get_children()[1]
+    obtained_fill_between = obtained.get_children()[2]
     assert isinstance(obtained_fill_between, plt.collections.FillBetweenPolyCollection)
     assert obtained_fill_between.get_alpha() == 0.5
-    assert obtained.get_legend().get_texts()[1].get_text() == "Population size"
+    assert obtained.get_legend().get_texts()[2].get_text() == "Population size"
 
-    assert obtained.get_legend().get_texts()[2].get_text() == "Births"
+    assert obtained.get_legend().get_texts()[1].get_text() == "Births"
     assert "tab:red" == obtained.get_lines()[1].get_color()
 
     assert obtained.get_yticks()[0] == 0
