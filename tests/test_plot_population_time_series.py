@@ -37,11 +37,10 @@ def test_plot_population_time_series():
 
     assert obtained.get_yticks()[0] == 0
     assert obtained.get_yticks()[-1] == 250
-    obtained = plot_population_time_series(data, "ribbon_and_line")
+    obtained = plot_population_time_series(data, "ribbon-and-line")
     assert "darkblue" == obtained.get_lines()[2].get_color()
 
     obtained = plot_population_time_series(data, "line")
-    plt.pyplot.savefig("prueba.png")
     assert obtained.get_legend().get_texts()[2].get_text() == "Population size"
     obtained_children = obtained.get_children()
     assert not any(
