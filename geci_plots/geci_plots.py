@@ -245,8 +245,10 @@ def plot_points_with_labels(
     ax, df, x_ticks, fontsize=15, label_fontsize=15, x_pos=-0.4, y_pos=5, column_key="Effort"
 ):
     ax.plot(x_ticks[0], df[column_key], c="black", marker="D", label=column_key)
-    annotate_plot_with_values(df[column_key], x_ticks, x_pos, y_pos, label_fontsize)
-    ax.set_ylim(0, roundup(df[column_key].max() * 1.5, 10 ** order_magnitude(df[column_key])))
+    x_ticks_modificado = x_ticks
+    x_ticks_modificado[0] = x_ticks[0][::2]
+    annotate_plot_with_values(df[column_key][::2], x_ticks_modificado, x_pos, y_pos, label_fontsize)
+    ax.set_ylim(0, roundup(df[column_key].max() * 1, 10 ** order_magnitude(df[column_key])))
     ax.spines["top"].set_visible(False)
     ax.tick_params(labelsize=fontsize)
 
