@@ -84,6 +84,22 @@ def test_cli_render_population_time_series():
     gtt.assert_exist(output_path)
     gtt.if_exist_remove(output_path)
 
+    result = runner.invoke(
+        cli,
+        [
+            "render-population-time-series",
+            "--data-path",
+            data_path,
+            "--type",
+            "ribbon-and-line",
+            "--output-path",
+            output_path,
+        ],
+    )
+    assert result.exit_code == 0
+    gtt.assert_exist(output_path)
+    gtt.if_exist_remove(output_path)
+
 
 def test_cli_plot_monthly_traps_effort_and_captures_by_zone():
     result = runner.invoke(cli, ["plot-monthly-traps-effort-and-captures-by-zone", "--help"])
