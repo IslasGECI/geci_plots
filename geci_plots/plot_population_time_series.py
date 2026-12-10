@@ -11,8 +11,8 @@ def plot_population_time_series(data):
     ax.plot(data["Date"], data["Captures"], marker="o", label="Captures", color="g")
     ax.fill_between(
         data["Date"],
-        data["population_size"],
-        data["population_size_percentile_95"],
+        data["population_size_percentile_50"],
+        data["population_size_percentile_97p5"],
         label="Population size",
         alpha=0.5,
     )
