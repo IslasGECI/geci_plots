@@ -3,13 +3,18 @@ import matplotlib.dates as mdates
 import pandas as pd
 
 
-def plot_population_time_series(data):
+def plot_population_time_series(data, plot_type="ribbon"):
     _, ax = plt.subplots(figsize=(14.3, 10.4))
 
     data["Date"] = pd.to_datetime(data["Date"])
     ax.plot(data["Date"], data["Captures"], marker="o", label="Captures", color="g")
     ax.plot(data["Date"], data["Births"], marker="o", label="Births", color="tab:red")
-    plot_population_size_ribbon(data, ax)
+
+    plot_type_dictionary = {
+        "ribbon": plot_population_size_ribbon,
+        "ribbon_and_line": plot_population_size_ribbon_and_line,
+    }
+    plot_type_dictionary[plot_type](data, ax)
 
     fontsize = 15
     plt.ylabel("Number of individuals", fontsize=fontsize + 5)
@@ -23,6 +28,7 @@ def plot_population_time_series(data):
 
     return ax
 
+
 def plot_population_size_ribbon(data, ax):
     ax.fill_between(
         data["Date"],
@@ -31,3 +37,8 @@ def plot_population_size_ribbon(data, ax):
         label="Population size",
         alpha=0.5,
     )
+
+
+def plot_population_size_ribbon_and_line(data, ax):
+    plot_population_size_ribbon(data, ax)
+    ax.plot(data["Date"], data["population_size_percentile_90"], color="darkblue")
