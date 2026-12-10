@@ -40,11 +40,13 @@ def render_radar_signal_geographic_points(
 
 @cli.command()
 def render_population_time_series(
-    data_path: str = typer.Option(), output_path: str = typer.Option()
+    data_path: str = typer.Option(),
+    type: str = typer.Option(default="ribbon"),
+    output_path: str = typer.Option(),
 ):
     data_dictionary = read_json(data_path)
     data = pd.DataFrame(data_dictionary["time_series"])
-    plot_population_time_series(data)
+    plot_population_time_series(data, plot_type=type)
     plt.savefig(output_path, transparent=True)
     plt.close()
 
