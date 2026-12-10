@@ -20,7 +20,7 @@ It draws four families of figures:
 | Command | Description | Options |
 | --- | --- | --- |
 | `render-radar-signal-geographic-points` | Bubble chart of radar signal geographic points | `--radar-signal-data-path`, `--global-shapefile-data-path`, `--path-rose-wind`, `--result-map-path` |
-| `render-population-time-series` | Time series of captures, births, and population size | `--data-path` (JSON), `--output-path` |
+| `render-population-time-series` | Time series of captures, births, and population size | `--data-path` (JSON), `--type` (`ribbon` by default, `ribbon-and-line`, or `line`), `--output-path` |
 | `render-histogram-with-median` | Histogram with a median line for a CSV column | `--data-path`, `--column-name`, `--output-path` |
 | `render-species-percentage-coverage-by-quadrant` | Stacked bar chart of species percentage coverage by quadrant for a given enclosure | `--data-path`, `--enclosure`, `--output-path` |
 | `plot-monthly-traps-effort-and-captures-by-zone` | Monthly trap effort and captures by zone | `--effort-captures-data-path`, `--start-date`, `--end-date`, `--output-path` |

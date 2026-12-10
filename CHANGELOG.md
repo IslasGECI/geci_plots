@@ -7,10 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Option `--type` to CLI command `render-population-time-series` to select `ribbon` (default), `ribbon-and-line`, or `line` for the population-size series.
 
 ### Fixed
 
 ### Changed
+- Figure generated from CLI command `render-population-time-series` now spans the 50th to 97.5th percentile of population size.
 
 ### Removed
 
