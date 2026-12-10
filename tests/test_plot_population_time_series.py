@@ -37,3 +37,7 @@ def test_plot_population_time_series():
 
     assert obtained.get_yticks()[0] == 0
     assert obtained.get_yticks()[-1] == 250
+    obtained = plot_population_time_series(data, "ribbon_and_line")
+    plt.savefig("prueba.png")
+    assert "-" == obtained.get_lines()[2].get_marker()
+    assert "tab:blue" == obtained.get_lines()[2].get_color()
