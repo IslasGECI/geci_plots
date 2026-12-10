@@ -13,6 +13,7 @@ def plot_population_time_series(data, plot_type="ribbon"):
     plot_type_dictionary = {
         "ribbon": plot_population_size_ribbon,
         "ribbon_and_line": plot_population_size_ribbon_and_line,
+        "line": plot_population_size_line,
     }
     plot_type_dictionary[plot_type](data, ax)
 
@@ -41,4 +42,8 @@ def plot_population_size_ribbon(data, ax):
 
 def plot_population_size_ribbon_and_line(data, ax):
     plot_population_size_ribbon(data, ax)
-    ax.plot(data["Date"], data["population_size_percentile_90"], color="darkblue")
+    plot_population_size_line(data, ax, line_label=None)
+
+
+def plot_population_size_line(data, ax, line_label="Population size"):
+    ax.plot(data["Date"], data["population_size_percentile_90"], color="darkblue", label=line_label)
