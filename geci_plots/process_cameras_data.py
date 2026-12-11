@@ -4,8 +4,6 @@ from geci_plots.geci_plots import (
     plot_points_with_labels,
     annotated_bar_plot,
     generate_monthly_ticks,
-    order_magnitude,
-    roundup,
 )
 
 import matplotlib.pyplot as plt
@@ -17,7 +15,7 @@ def _plot_monthly_cameras_effort_and_captures(cameras_data, begin_date, final_da
         cameras_data, begin_date, final_date
     )
     x_ticks = generate_monthly_ticks(processed_cameras_data)
-    fontsize = 20
+    fontsize = 13
 
     _, ax = geci_plot()
 

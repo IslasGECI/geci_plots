@@ -28,7 +28,7 @@ def test_plot_monthly_cameras_effort_and_captures():
 
     assert obtained_ax2.get_ylim() == (0, 800)
 
-    expected_fontsize = 20
+    expected_fontsize = 13
     assert obtained_ax.get_yaxis().get_ticklabels()[0].get_fontsize() == expected_fontsize
     assert obtained_ax2.get_yaxis().get_ticklabels()[0].get_fontsize() == expected_fontsize
 
