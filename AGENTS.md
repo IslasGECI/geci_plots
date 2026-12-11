@@ -10,7 +10,7 @@ The end-user surface is the `geci-plot-cli` command set: each command name, its 
 
 - `make install` (`pip install --editable .`) is a prerequisite for every check. Before it runs, `pytest` cannot import `geci_plots`, because rootdir insertion only exposes `tests/`.
 - `make tests` runs `pytest --mpl --verbose tests/`. It needs the baselines, which are not tracked, so it fails on a fresh clone until `make setup` runs.
-- `make setup` is the only supported way to write baselines: it runs `make clean` (deleting `tests/baseline/`), reinstalls, then regenerates every image from the current code via `pytest --mpl-generate-path tests/baseline/`. It accepts whatever the code draws, so check the figure is intended before committing baselines.
+- `make setup` is the only target that writes baselines: it runs `make clean` (deleting `tests/baseline/`), reinstalls, then regenerates every image from the current code via `pytest --mpl-generate-path tests/baseline/`. It accepts whatever the code draws.
 - `make check` chains `make install`, then `black --check` and `flake8` and `mypy` over both `geci_plots/` and `tests/`. `make format` applies `black` only, to the same two trees.
 - `make mutants` runs `mutmut` over `geci_plots/` against `tests/` and fails unless `mutmut results` is empty; it depends on `setup`, so it regenerates baselines first.
 - `make coverage` is `setup` plus `pytest --cov=geci_plots`.
