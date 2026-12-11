@@ -209,21 +209,23 @@ def annotated_bar_plot(
     x_pos=-0.5,
     y_pos=200,
     column_key="Effort",
+    color=None,
 ):
     data_length = len(df)
     ax.bar(x_ticks[0], df[column_key], alpha=1, width=0.9, zorder=0)
     config_xticks_for_annotated_bar_plot(ax, x_ticks, fontsize)
     ax.set_ylim(0, roundup(df[column_key].max(), 10 ** order_magnitude(df[column_key])))
-    annotate_bars_with_values(df[column_key], x_ticks, x_pos, y_pos, bar_label_size)
+    annotate_bars_with_values(df[column_key], x_ticks, x_pos, y_pos, bar_label_size, color=color)
     plt.xlim(0.5, data_length * bar_gap + 1)
 
 
-def add_text(i, data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsize=15):
+def add_text(i, data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsize=15, color=None):
     plt.text(
         x=x_ticks[0][i] + x_pos,
         y=data_array.iloc[i] + y_pos,
         s=data_array.iloc[i],
         size=fontsize,
+        color=color,
     )
 
 
@@ -235,10 +237,10 @@ def annotate_plot_with_values(data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsi
             add_text(i, data_array, x_ticks, x_pos, y_pos, fontsize)
 
 
-def annotate_bars_with_values(data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsize=15):
+def annotate_bars_with_values(data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsize=15, color=None):
     for i in range(len(data_array)):
         if data_array.iloc[i] != 0:
-            add_text(i, data_array, x_ticks, x_pos, y_pos, fontsize)
+            add_text(i, data_array, x_ticks, x_pos, y_pos, fontsize, color="tab:blue")
 
 
 def plot_points_with_labels(
