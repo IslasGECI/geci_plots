@@ -1,3 +1,4 @@
+from geci_plots.helpers import read_json
 from geci_plots.plot_kernel_density_gls import (
     _plot_geographic_points,
     _plot_geographic_points_by_trip,
@@ -82,12 +83,6 @@ def render_histogram_with_median(
     )
     plt.savefig(output_path, transparent=True)
     plt.close()
-
-
-def read_json(path):
-    with open(path, "r") as read_file:
-        data = json.load(read_file)
-    return data
 
 
 @cli.command()
