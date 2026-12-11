@@ -34,6 +34,8 @@ def test_plot_monthly_cameras_effort_and_captures():
 
     assert obtained_ax2.get_yaxis().get_ticklabels()[0].get_rotation() == 90
 
+    assert obtained_ax.get_children()[4].get_color() == "tab:blue"
+
 
 def test_summarize_monthly_cameras_effort_and_captures():
     obtained = summarize_monthly_cameras_effort_and_captures(camera_data, begin_date, end_date)
