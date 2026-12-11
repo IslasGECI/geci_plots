@@ -23,6 +23,8 @@ def _plot_monthly_cameras_effort_and_captures(cameras_data, begin_date, final_da
 
     annotated_bar_plot(ax, processed_cameras_data, x_ticks, column_key="Total_individuals", y_pos=1)
     ax.set_ylabel("Detections per month (cats in photos)", fontsize=fontsize)
+    for text in ax.texts:
+        text.set_color("tab:blue")
     ax2 = ax.twinx()
     plot_points_with_labels(ax2, processed_cameras_data, x_ticks, column_key="Effort", y_pos=100)
     ax2.set_ylim(
