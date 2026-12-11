@@ -240,16 +240,16 @@ def annotate_plot_with_values(data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsi
 def annotate_bars_with_values(data_array, x_ticks, x_pos=-0.5, y_pos=200, fontsize=15, color=None):
     for i in range(len(data_array)):
         if data_array.iloc[i] != 0:
-            add_text(i, data_array, x_ticks, x_pos, y_pos, fontsize, color="tab:blue")
+            add_text(i, data_array, x_ticks, x_pos, y_pos, fontsize, color=color)
 
 
 def plot_points_with_labels(
     ax, df, x_ticks, fontsize=15, label_fontsize=15, x_pos=-0.4, y_pos=5, column_key="Effort"
 ):
     ax.plot(x_ticks[0], df[column_key], c="black", marker="D", label=column_key)
-    x_ticks_modificado = x_ticks
-    x_ticks_modificado[0] = x_ticks[0][::2]
-    annotate_plot_with_values(df[column_key][::2], x_ticks_modificado, x_pos, y_pos, label_fontsize)
+    modified_x_ticks = x_ticks
+    modified_x_ticks[0] = x_ticks[0][::2]
+    annotate_plot_with_values(df[column_key][::2], modified_x_ticks, x_pos, y_pos, label_fontsize)
     ax.set_ylim(0, roundup(df[column_key].max() * 1, 10 ** order_magnitude(df[column_key])))
     ax.spines["top"].set_visible(False)
     ax.tick_params(labelsize=fontsize)
