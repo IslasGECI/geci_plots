@@ -21,7 +21,6 @@ import geci_plots as gp
 import matplotlib.pyplot as plt
 import pandas as pd
 import typer
-import json
 
 cli = typer.Typer()
 
