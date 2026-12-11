@@ -251,7 +251,6 @@ def plot_points_with_labels(
     ax.set_ylim(0, roundup(df[column_key].max() * 1, 10 ** order_magnitude(df[column_key])))
     ax.spines["top"].set_visible(False)
     ax.tick_params(labelsize=fontsize)
-    return ax
 
 
 def annotated_bar_plot_by_columns(

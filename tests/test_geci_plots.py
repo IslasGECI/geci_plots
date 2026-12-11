@@ -181,13 +181,9 @@ def test_annotated_bar_plot():
     fig, ax = geci_plot()
     annotated_bar_plot(ax, data_captures, x_ticks, column_key="Captures", y_pos=1)
     ax2 = ax.twinx()
-    obtained_ax2 = plot_points_with_labels(
-        ax2, data_captures, x_ticks, column_key="Effort", y_pos=1500
-    )
+    plot_points_with_labels(ax2, data_captures, x_ticks, column_key="Effort", y_pos=1500)
     obtained_texts_points_with_labels = sum(
-        text.get_text().isdigit()
-        for text in obtained_ax2.get_children()
-        if isinstance(text, mpl.text.Text)
+        text.get_text().isdigit() for text in ax2.get_children() if isinstance(text, mpl.text.Text)
     )
     expected_texts_points_with_labels = 4
     assert obtained_texts_points_with_labels == expected_texts_points_with_labels
